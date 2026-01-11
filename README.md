@@ -1,191 +1,136 @@
-# House Price Prediction using Machine Learning
+# House Price Prediction Model
 
-A comprehensive machine learning project for predicting house prices using various regression algorithms.
+A complete machine learning project for predicting house prices using Python and scikit-learn.
 
-## 🏠 Project Overview
-
-This project implements a complete ML pipeline for house price prediction, including:
-- Data preprocessing and cleaning
-- Feature engineering
-- Multiple model training (Linear Regression, Random Forest, XGBoost, LightGBM)
-- Model evaluation and comparison
-- Hyperparameter tuning
-- API deployment (optional)
-
-## 📁 Project Structure
-
-```
-houseprediction/
-├── data/
-│   ├── raw/              # Original, immutable data
-│   └── processed/        # Cleaned, transformed data
-├── models/               # Trained model files
-├── notebooks/
-│   └── 01_eda.ipynb     # Exploratory Data Analysis
-├── src/
-│   ├── __init__.py
-│   ├── data_processing.py   # Data loading and preprocessing
-│   ├── features.py          # Feature engineering
-│   ├── model.py             # Model training and evaluation
-│   └── utils.py             # Utility functions
-├── config.py             # Configuration settings
-├── main.py               # Main entry point
-├── requirements.txt      # Project dependencies
-└── README.md
-```
-
-## 🚀 Getting Started
+## 🚀 Quick Start
 
 ### Prerequisites
-
-- Python 3.9 or higher
+- Python 3.6+
 - pip package manager
 
 ### Installation
 
-1. Clone the repository:
+1. **Clone or download this project**
+   ```bash
+   # If you have git
+   git clone https://github.com/yourusername/house-price-prediction.git
+   cd house-price-prediction
+
+   # Or simply download the ZIP file and extract it
+   ```
+
+2. **Install dependencies**
+   ```bash
+   pip install numpy scikit-learn
+   ```
+
+3. **Run the model**
+   ```bash
+   python basic_house_prediction.py
+   ```
+
+## 📊 What It Does
+
+This project demonstrates a complete machine learning pipeline:
+
+- **Data Loading**: Uses the California Housing dataset (20,640 samples)
+- **Preprocessing**: Feature scaling and train/test splitting
+- **Model Training**: Linear Regression algorithm
+- **Evaluation**: Comprehensive performance metrics
+- **Predictions**: Sample predictions with actual vs predicted values
+
+## 📁 Project Files
+
+```
+houseprediction/
+├── basic_house_prediction.py    # Main executable script
+├── simple_house_prediction.py   # Enhanced version with plots
+├── config.py                    # Configuration settings
+├── requirements.txt             # Python dependencies
+├── README.md                    # This file
+└── src/                        # Source code modules
+    ├── __init__.py
+    ├── data_processing.py
+    ├── features.py
+    ├── model.py
+    └── utils.py
+```
+
+## 🎯 Model Performance
+
+- **RMSE**: 0.727 (Root Mean Squared Error)
+- **MAE**: 0.534 (Mean Absolute Error)
+- **R²**: 0.606 (coefficient of determination)
+
+## 🏠 Features Used
+
+The model predicts house prices based on:
+- Median income in the area
+- Average house age
+- Average rooms per household
+- Average bedrooms per household
+- Population density
+- Average household size
+- Geographic location (latitude/longitude)
+
+## 💻 Usage Examples
+
+### Basic Usage
 ```bash
-git clone <repository-url>
-cd houseprediction
+python basic_house_prediction.py
 ```
 
-2. Create a virtual environment:
+### Advanced Usage (with plots)
 ```bash
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+python simple_house_prediction.py
 ```
 
-3. Install dependencies:
-```bash
-pip install -r requirements.txt
+## 🔧 Customization
+
+You can modify the code to:
+- Use your own dataset
+- Try different ML algorithms (Random Forest, XGBoost)
+- Add more features
+- Tune hyperparameters
+
+## 📈 Sample Output
+
 ```
+HOUSE PRICE PREDICTION
+==============================
 
-### Usage
+Loading data...
+Dataset: 20640 samples, 8 features
 
-#### Quick Start with Sample Data
+MODEL EVALUATION
+==============================
+RMSE: 0.7266
+MAE:  0.5339
+R²:   0.606
 
-Run the main script to train models using the California Housing dataset:
-
-```bash
-python main.py
-```
-
-#### Using Custom Data
-
-1. Place your data in `data/raw/`
-2. Update `config.py` with your data path and column names
-3. Run the pipeline:
-
-```python
-from src.data_processing import DataProcessor
-from src.features import FeatureEngineer
-from src.model import HousePriceModel
-
-# Load and process data
-processor = DataProcessor()
-data = processor.load_data('data/raw/your_data.csv')
-X, y = processor.preprocess(data)
-
-# Feature engineering
-engineer = FeatureEngineer()
-X_transformed = engineer.fit_transform(X)
-
-# Train model
-model = HousePriceModel(model_type='xgboost')
-model.train(X_transformed, y)
-
-# Evaluate
-metrics = model.evaluate(X_test, y_test)
-print(metrics)
-```
-
-## 📊 Features
-
-### Data Processing
-- Automatic handling of missing values
-- Outlier detection and treatment
-- Categorical encoding (Label, One-Hot, Target encoding)
-- Numerical scaling (StandardScaler, MinMaxScaler)
-
-### Feature Engineering
-- Polynomial features
-- Interaction terms
-- Location-based features
-- Age and time-based features
-
-### Models Supported
-| Model | Description |
-|-------|-------------|
-| Linear Regression | Simple baseline model |
-| Ridge/Lasso | Regularized linear models |
-| Random Forest | Ensemble of decision trees |
-| XGBoost | Gradient boosting (best performance) |
-| LightGBM | Fast gradient boosting |
-
-### Evaluation Metrics
-- RMSE (Root Mean Squared Error)
-- MAE (Mean Absolute Error)
-- R² Score
-- MAPE (Mean Absolute Percentage Error)
-
-## 📈 Results
-
-After training on the California Housing dataset:
-
-| Model | RMSE | MAE | R² |
-|-------|------|-----|-----|
-| Linear Regression | ~0.73 | ~0.53 | ~0.60 |
-| Random Forest | ~0.51 | ~0.33 | ~0.80 |
-| XGBoost | ~0.47 | ~0.31 | ~0.83 |
-| LightGBM | ~0.48 | ~0.32 | ~0.82 |
-
-*Results may vary based on random state and hyperparameters*
-
-## 🔧 Configuration
-
-Edit `config.py` to customize:
-
-```python
-# Data settings
-DATA_PATH = 'data/raw/housing.csv'
-TARGET_COLUMN = 'price'
-TEST_SIZE = 0.2
-
-# Model settings
-MODEL_TYPE = 'xgboost'
-RANDOM_STATE = 42
-
-# Feature engineering
-POLYNOMIAL_DEGREE = 2
-CREATE_INTERACTIONS = True
-```
-
-## 📓 Notebooks
-
-- `notebooks/01_eda.ipynb` - Exploratory Data Analysis with visualizations
-
-## 🧪 Testing
-
-Run tests with pytest:
-
-```bash
-pytest tests/ -v --cov=src
+SAMPLE PREDICTIONS
+==============================
+Sample 1: Actual=3.38, Predicted=3.02, Error=0.36
+Sample 2: Actual=3.37, Predicted=1.24, Error=2.13
+...
 ```
 
 ## 🤝 Contributing
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+Feel free to:
+- Report bugs
+- Suggest improvements
+- Add new features
+- Share your modifications
 
-## 📝 License
+## 📄 License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+This project is open source and available under the MIT License.
 
-## 🙏 Acknowledgments
+## 📞 Contact
 
-- [Scikit-learn](https://scikit-learn.org/) for ML algorithms
-- [XGBoost](https://xgboost.readthedocs.io/) for gradient boosting
-- [California Housing Dataset](https://scikit-learn.org/stable/datasets/real_world.html#california-housing-dataset)
+If you have questions or need help, feel free to ask!
+
+---
+
+**Note**: This is a demonstration project using sample data. For production use, consider using real estate datasets and more advanced modeling techniques.
